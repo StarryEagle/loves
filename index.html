@@ -1,0 +1,97 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SushAnt Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">SushAnT<span>.com</span></div>
+    <input type="text" placeholder="Search for Products, Brands and More">
+    <div class="profile">👤 SushAnT</div>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <div class="banner-text">
+        <h1>Smart Watches</h1>
+        <h2>Starting ₹1</h2>
+        <span class="sale">Big Sale!</span>
+    
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+    <div class="cat">Grocery</div>
+    <div class="cat">Mobiles</div>
+    <div class="cat">Fashion</div>
+    <div class="cat">Electronics</div>
+    <div class="cat">Laptops</div>
+    <div class="cat">Sports</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="cards">
+    <div class="card orange">
+        <img src="{{ url_for('static', filename='images/camera.png') }}">
+        <h3>DSLR Camera</h3>
+    </div>
+
+    <div class="card green">
+        <img src="{{ url_for('static', filename='images/headphone.png') }}">
+        <h3>Wireless Headphones</h3>
+    </div>
+
+    <div class="card blue">
+        <img src="{{ url_for('static', filename='images/gamepad.png') }}">
+        <h3>Gamepad</h3>
+    </div>
+</section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SushAnT Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">SushAnT.com</div>
+
+    <form method="get">
+        <input type="text" name="search" placeholder="Search for Products, Brands and More">
+    </form>
+
+    <a href="/profile" class="profile">👤 SushAnT</a>
+</div>
+
+<!-- CATEGORY -->
+<div class="categories">
+    <a href="/?category=mobiles">Mobiles</a>
+    <a href="/?category=fashion">Fashion</a>
+    <a href="/?category=electronics">Electronics</a>
+    <a href="/?category=laptops">Laptops</a>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+    {% for p in products %}
+    <div class="card">
+        <img src="{{ url_for('static', filename=p.image) }}">
+        <h3>{{ p.name }}</h3>
+        <p>₹{{ p.price }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
